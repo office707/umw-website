@@ -33,7 +33,6 @@ if (footerMount) footerMount.outerHTML = `<footer class="site-footer section-pad
 
 /* ---------- Home: theme-specific additions ---------- */
 if (homeHero) {
-  homeHero.insertAdjacentHTML('beforeend', `<div class="motion-hero-ui motion-only" aria-hidden="true"><div class="motion-hero-copy"><span>UMW® / WIEN</span><h1>KLARE<br>IDEEN</h1><p>Wir übersetzen Strategie in Identitäten, Interfaces und digitale Erlebnisse, die Menschen bewegen.</p><a href="portfolio/index.html">Ausgewählte Arbeiten <i class="ph-duotone ph-arrow-up-right"></i></a></div><div class="motion-status"><i></i> Offen für ausgewählte Projekte<br><b>Q1 / 2027</b></div><div class="motion-dashboard"><article><small>Anspruch</small><strong>Von der Strategie<br>zur Umsetzung.</strong><span>Markensysteme, die funktionieren.</span></article><article><small>Disziplinen</small><div class="motion-orbits"><i></i><i></i><i></i><i></i></div><strong>Brand · Web · Social</strong></article><article><small>Haltung</small><strong>Ein Studio.<br>Klare Richtung.</strong><span>Wien · weltweit tätig</span></article></div></div>`);
   homeHero.insertAdjacentHTML('afterend', `<div class="motion-ticker motion-only" aria-hidden="true"><div>STRATEGIE ✳ IDENTITÄT ✳ DIGITALE ERLEBNISSE ✳ CONTENT-SYSTEME ✳ STRATEGIE ✳ IDENTITÄT ✳ DIGITALE ERLEBNISSE ✳ CONTENT-SYSTEME ✳</div></div>`);
   const statement = document.querySelector('.statement');
   statement?.insertAdjacentHTML('afterbegin', `<div class="motion-manifest-label motion-only">Manifest · 01</div>`);

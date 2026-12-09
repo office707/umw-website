@@ -41,9 +41,6 @@
 .project-image:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.54));z-index:-1;transition:opacity .4s ease}
 .project-image>.project-view{position:relative;bottom:auto;display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(255,255,255,.38);border-radius:99px;background:rgba(8,8,8,.42);color:var(--white);font:500 .58rem Space Grotesk,sans-serif;letter-spacing:.1em;text-align:left;text-transform:uppercase;backdrop-filter:blur(10px);transform:translateY(8px);opacity:0;transition:.35s ease}
 .project-view .lucide{width:.85rem;height:.85rem}.project:hover .project-view{opacity:1;transform:none}.project:hover .project-image:before{opacity:.72}
-.art-royal{background-image:url("https://uniquemindwaves.com/wp-content/uploads/2025/11/Instagram-post-6.jpg")}
-.art-glossy{background-image:url("https://uniquemindwaves.com/wp-content/uploads/2025/11/macbook-16-pro-mockup-on-concrete-background-front-view-1-1-scaled.png")}
-.art-conesphere{background-image:url("https://uniquemindwaves.com/wp-content/uploads/2025/11/Glued-Posters-Mockup-3-2-1.png")}
 @media(max-width:600px){.project-image>.project-view{opacity:1;transform:none;padding:9px 12px}.project-image{padding:16px}}
 
 /* UMW brain-wave hero sculpture */
@@ -431,3 +428,6 @@ html[data-theme="motion"] .wave-scene.lens-on{--lens-r:150px}
 html[data-theme="motion"] .brain-wave-color{display:block;filter:none;mix-blend-mode:normal;opacity:1;pointer-events:none;-webkit-mask-image:radial-gradient(circle var(--lens-r) at var(--lens-x) var(--lens-y),#000 92%,transparent 100%);mask-image:radial-gradient(circle var(--lens-r) at var(--lens-x) var(--lens-y),#000 92%,transparent 100%)}
 html[data-theme="motion"] .wave-lens-ring{display:block;position:absolute;z-index:2;left:var(--lens-x);top:var(--lens-y);width:calc(var(--lens-r) * 2);height:calc(var(--lens-r) * 2);transform:translate(-50%,-50%) translateZ(40px);border:1px solid rgba(17,17,17,.55);border-radius:50%;pointer-events:none}
 @media(hover:none){html[data-theme="motion"] .brain-wave-color,html[data-theme="motion"] .wave-lens-ring{display:none}}
+
+/* Nur für Screenreader & Suchmaschinen sichtbar */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
