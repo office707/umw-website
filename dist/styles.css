@@ -716,7 +716,7 @@ html{scroll-padding-top:90px}
 
 /* Hero: zweiter Link „Kostenloses Erstgespräch“ */
 html[data-theme="motion"] .motion-hero-copy .hero-links{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
-html[data-theme="motion"] .motion-hero-copy a.hero-call{background:transparent;color:#111;border:1px solid #111;padding:9px 12px}
+html[data-theme="motion"] .motion-hero-copy a.hero-call{background:rgba(238,238,238,.9);color:#111;border:1px solid #111;padding:9px 12px}
 html[data-theme="motion"] .motion-hero-copy a.hero-call i{color:#111}
 html[data-theme="motion"] .motion-hero-copy a.hero-call:hover{background:#111;color:#fff}
 html[data-theme="motion"] .motion-hero-copy a.hero-call:hover i{color:var(--lime)}
