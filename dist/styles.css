@@ -419,3 +419,15 @@ html[data-theme="motion"] .swatch,html[data-theme="motion"] .case-cover img,html
 
 /* Design-Switcher deaktiviert: Menü-Button wieder rechts */
 @media(max-width:850px){.menu-button{margin-left:auto!important}}
+
+/* Motion: Markenfarbe statt Grau hinter den Manifest-Karten */
+html[data-theme="motion"] .motion-proof{background:#8c52ff}
+
+/* Motion: Farb-Lupe über der Hero-Kugel */
+@property --lens-r{syntax:'<length>';inherits:true;initial-value:0px}
+.brain-wave-color,.wave-lens-ring{display:none}
+html[data-theme="motion"] .wave-scene{--lens-x:50%;--lens-y:50%;--lens-r:0px;transition:--lens-r .35s ease}
+html[data-theme="motion"] .wave-scene.lens-on{--lens-r:150px}
+html[data-theme="motion"] .brain-wave-color{display:block;filter:none;mix-blend-mode:normal;opacity:1;pointer-events:none;-webkit-mask-image:radial-gradient(circle var(--lens-r) at var(--lens-x) var(--lens-y),#000 92%,transparent 100%);mask-image:radial-gradient(circle var(--lens-r) at var(--lens-x) var(--lens-y),#000 92%,transparent 100%)}
+html[data-theme="motion"] .wave-lens-ring{display:block;position:absolute;z-index:2;left:var(--lens-x);top:var(--lens-y);width:calc(var(--lens-r) * 2);height:calc(var(--lens-r) * 2);transform:translate(-50%,-50%) translateZ(40px);border:1px solid rgba(17,17,17,.55);border-radius:50%;pointer-events:none}
+@media(hover:none){html[data-theme="motion"] .brain-wave-color,html[data-theme="motion"] .wave-lens-ring{display:none}}

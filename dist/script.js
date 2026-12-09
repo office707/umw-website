@@ -112,3 +112,15 @@ document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDel
 const wave = document.querySelector('.wave-scene');
 window.addEventListener('pointermove', e => { if (!wave || reducedMotion.matches) return; wave.style.setProperty('--tilt-x', `${(e.clientX / innerWidth - .5) * 10}deg`); wave.style.setProperty('--tilt-y', `${(e.clientY / innerHeight - .5) * -8}deg`); }, { passive: true });
 document.querySelectorAll('[data-accordion]').forEach(item => item.querySelector('button')?.addEventListener('click', () => item.classList.toggle('open')));
+
+/* ---------- Motion hero: Farben unter dem Cursor zeigen ---------- */
+const lensImg = document.querySelector('.brain-wave-color');
+if (lensImg && matchMedia('(hover: hover)').matches) {
+  addEventListener('pointermove', event => {
+    const box = lensImg.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;
+    const inside = x > .08 && x < .92 && y > .08 && y < .92;
+    wave.classList.toggle('lens-on', inside);
+    if (inside) { wave.style.setProperty('--lens-x', `${x * 100}%`); wave.style.setProperty('--lens-y', `${y * 100}%`); }
+  }, { passive: true });
+}
