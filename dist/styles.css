@@ -438,13 +438,11 @@ html[data-theme="motion"] .wave-lens-ring{display:block;position:absolute;z-inde
 .case-bebeyonde{background-image:url("assets/projects/bebeyonde/hero.webp")}
 .case-the-marker{background-image:url("assets/case-marker.webp")}
 .case-molly-mutt{background-image:url("assets/case-mollymutt.webp")}
-.case-tinytography{background-image:url("assets/projects/tinytography/hero.webp")}
 .project-moonwell{--p-hero-bg:#2a2150;--p-hero-ink:#f1ecff;--p-bg:#f3f0f8;--p-card:#e4dcf0;--p-ink:#1d1636;--p-muted:#5d5476;--p-accent:#6b55b0;--p-line:rgba(29,22,54,.14)}
 .project-earthy-bites{--p-hero-bg:#2b2e24;--p-hero-ink:#f6e9dc;--p-bg:#f4efe6;--p-card:#dfe3c8;--p-ink:#262920;--p-muted:#5f6352;--p-accent:#6f7d45;--p-accent-2:#ecb3a0;--p-line:rgba(38,41,32,.14)}
 .project-bebeyonde{--p-hero-bg:#8a9585;--p-hero-ink:#f6f1ea;--p-bg:#f6f1ea;--p-card:#e6e1d6;--p-ink:#2a2d28;--p-muted:#62675d;--p-accent:#c5733a;--p-line:rgba(42,45,40,.14)}
 .project-the-marker{--p-hero-bg:#0f2b2a;--p-hero-ink:#eaf6f2;--p-bg:#0c1414;--p-card:#152222;--p-ink:#eaf6f2;--p-muted:#9fb6b0;--p-accent:#7fd3b5;--p-line:rgba(234,246,242,.14)}
 .project-molly-mutt{--p-hero-bg:#123326;--p-hero-ink:#eef3e6;--p-bg:#f2f1ea;--p-card:#dfe7d8;--p-ink:#14261d;--p-muted:#55665b;--p-accent:#2f6b4a;--p-line:rgba(20,38,29,.14)}
-.project-tinytography{--p-hero-bg:#e9e0d4;--p-hero-ink:#3b2f27;--p-bg:#faf6f0;--p-card:#efe5d8;--p-ink:#3b2f27;--p-muted:#7a6a5c;--p-accent:#a8846a;--p-line:rgba(59,47,39,.14)}
 .case-shot.on-dark img{background:var(--p-hero-bg);padding:clamp(1.5rem,4vw,4rem)}
 .case-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(10px,1.4vw,20px)}
 .case-stat{padding:clamp(1.4rem,2.5vw,2.2rem);border-top:1px solid var(--p-line);background:var(--p-card);border-radius:2px}
@@ -462,3 +460,70 @@ html[data-theme="motion"] .wave-lens-ring{display:block;position:absolute;z-inde
 .case-shot.portrait.contain img{object-fit:contain}
 @media(max-width:850px){.case-shot.s4{grid-column:span 6}}
 @media(max-width:520px){.case-shot.s4{grid-column:span 12}}
+
+/* Einwortige Projektnamen in einer Zeile */
+.case-display.one-line{white-space:nowrap}
+@media(max-width:850px){.case-hero .case-display.one-line{font-size:13.5vw}.case-next .case-display.one-line{font-size:12vw}}
+
+/* Eigene, feine Linienpfeile statt Phosphor-Duotone */
+.ph-duotone[class*="ph-arrow-"]{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.16em;background:currentColor;-webkit-mask:var(--umw-arrow) center/contain no-repeat;mask:var(--umw-arrow) center/contain no-repeat}
+.ph-duotone[class*="ph-arrow-"]::before,.ph-duotone[class*="ph-arrow-"]::after{content:none!important;display:none!important}
+.ph-arrow-right{--umw-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h19M16.5 7.5 21 12l-4.5 4.5'/%3E%3C/svg%3E")}
+.ph-arrow-left{--umw-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12H3M7.5 7.5 3 12l4.5 4.5'/%3E%3C/svg%3E")}
+.ph-arrow-down{--umw-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v19M7.5 16.5 12 21l4.5-4.5'/%3E%3C/svg%3E")}
+.ph-arrow-up-right{--umw-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19 5M12.5 5H19v6.5'/%3E%3C/svg%3E")}
+.ph-arrow-down-right{--umw-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5 19 19M19 12.5V19h-6.5'/%3E%3C/svg%3E")}
+.portfolio-card-copy:after{content:"";width:1.25rem;height:1.25rem;background:var(--lime);-webkit-mask:var(--umw-arrow-ur) center/contain no-repeat;mask:var(--umw-arrow-ur) center/contain no-repeat}
+:root{--umw-arrow-ur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19 5M12.5 5H19v6.5'/%3E%3C/svg%3E")}
+
+/* Leistungen (Startseite): lila Hover statt hellgrau */
+html[data-theme="motion"] .service-card:before{background:#8c52ff}
+html[data-theme="motion"] .service-card:hover{color:#fff}
+html[data-theme="motion"] .service-card:hover .service-copy p,html[data-theme="motion"] .service-card:hover .service-number{color:rgba(255,255,255,.82)}
+html[data-theme="motion"] .service-card:hover li{border-color:rgba(255,255,255,.35)}
+html[data-theme="motion"] .service-card:hover [class*="ph-arrow-"]{color:#fff}
+
+/* Manifest-Karten: am Handy breiter, nur schmaler lila Rand */
+@media(max-width:850px){html[data-theme="motion"] .motion-proof{padding-left:6px;padding-right:6px}}
+.project-mosaik{--p-accent:#0d7871;--p-accent-2:#f98a02}
+.case-link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.case-credit{flex-wrap:wrap}
+
+/* Leistungen: Preisübersicht */
+.pricing{padding-top:0}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(2.5rem,5vw,4rem)}
+.price-grid-2{grid-template-columns:repeat(2,1fr);margin-top:clamp(10px,1.4vw,20px)}
+.price-card{position:relative;display:flex;flex-direction:column;padding:clamp(1.6rem,3vw,2.6rem);border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.price-card.is-featured{border-color:#8c52ff;background:rgba(140,82,255,.08)}
+.price-badge{position:absolute;top:-1px;right:-1px;padding:7px 12px;background:#8c52ff;color:#fff;font:500 .58rem 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.price-name{margin:0;font:500 .66rem 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.price-amount{margin:22px 0 4px;font:600 clamp(2rem,3.4vw,3.2rem)/1 Unbounded,'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.price-unit{margin:0;color:var(--muted);font-size:.75rem}
+.price-lead{margin:22px 0 0;font-size:.86rem;line-height:1.55}
+.price-card ul{list-style:none;margin:24px 0 30px;padding:0;border-top:1px solid var(--line)}
+.price-card li{padding:11px 0 11px 22px;border-bottom:1px solid var(--line);font-size:.8rem;position:relative}
+.price-card li:before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--lime)}
+.price-cta{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font:500 .64rem 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:4px}
+.price-note{margin-top:22px;color:var(--muted);font-size:.72rem}
+@media(max-width:850px){.price-grid,.price-grid-2{grid-template-columns:1fr}}
+
+/* Über uns */
+.about-intro{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(2rem,6vw,7rem);align-items:center}
+.about-photo{margin:0;background:#8c52ff;overflow:hidden}
+.about-photo img{display:block;width:100%;height:auto}
+.about-photo figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;background:#111;color:#f3f3f1;font:500 .62rem 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.about-photo figcaption span{color:var(--muted)}
+.about-copy h2{margin:14px 0 28px;font:600 clamp(2.4rem,5vw,5rem)/.95 Unbounded,'Space Grotesk',sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.about-copy h2 em{font-style:normal;color:#8c52ff}
+.about-copy p{max-width:560px;line-height:1.7}
+.about-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.about-list li{display:grid;grid-template-columns:50px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+.about-list span{color:var(--lime);font:500 .67rem 'Space Grotesk',sans-serif;padding-top:4px}
+.about-reviews h2{margin:14px 0 0;font:600 clamp(2.4rem,5vw,5rem)/.95 Unbounded,'Space Grotesk',sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.about-reviews h2 em{font-style:normal;color:#8c52ff}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(2.5rem,5vw,4rem)}
+.review{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(1.5rem,3vw,2.4rem);border:1px solid var(--line)}
+.review blockquote{margin:0;font-size:.92rem;line-height:1.65}
+.review figcaption b{display:block;font:600 .9rem 'Space Grotesk',sans-serif}
+.review figcaption span{display:block;margin-top:4px;color:var(--muted);font-size:.74rem}
+@media(max-width:850px){.about-intro,.review-grid{grid-template-columns:1fr}}
