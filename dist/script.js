@@ -123,3 +123,32 @@ if (lensImg && matchMedia('(hover: hover)').matches) {
     if (inside) { wave.style.setProperty('--lens-x', `${x * 100}%`); wave.style.setProperty('--lens-y', `${y * 100}%`); }
   }, { passive: true });
 }
+
+/* ---------- Page Loader ---------- */
+(() => {
+  const html = document.documentElement;
+  const loader = document.querySelector('.page-loader');
+  if (!loader || !html.classList.contains('loader-on')) { loader?.remove(); return; }
+  const count = loader.querySelector('.pl-count');
+  const start = performance.now(), MIN = 1300, MAX = 3500;
+  let loaded = document.readyState === 'complete', shown = 0, done = false;
+  addEventListener('load', () => { loaded = true; }, { once: true });
+  const finish = () => {
+    if (done) return; done = true;
+    try { sessionStorage.setItem('umw-loaded', '1'); } catch { /* private mode */ }
+    html.classList.add('loader-done');
+    html.classList.remove('loader-on');
+    setTimeout(() => { loader.remove(); html.classList.remove('loader-done'); }, 1100);
+  };
+  const tick = now => {
+    const t = now - start;
+    const target = loaded ? 100 : Math.min(90, (t / MIN) * 90);
+    shown += (target - shown) * (loaded ? .18 : .08);
+    if (loaded && t >= MIN && shown > 99.4) shown = 100;
+    count.textContent = String(Math.round(shown)).padStart(2, '0');
+    loader.style.setProperty('--pl-p', shown / 100);
+    if ((shown >= 100 && t >= MIN) || t > MAX) return setTimeout(finish, 180);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();

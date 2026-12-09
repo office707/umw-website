@@ -713,3 +713,31 @@ html{scroll-padding-top:90px}
 .service-detail h3 a,.split-intro p a,.faq-intro p a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .service-detail-more{display:inline-block;margin-top:22px;color:var(--lime);font-size:.85rem}
 .service-page .pricing>.button{background:var(--lime);color:#111;border-color:var(--lime)}
+
+/* Hero: zweiter Link „Kostenloses Erstgespräch“ */
+html[data-theme="motion"] .motion-hero-copy .hero-links{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
+html[data-theme="motion"] .motion-hero-copy a.hero-call{background:rgba(238,238,238,.9);color:#111;border:1px solid #111;padding:9px 12px}
+html[data-theme="motion"] .motion-hero-copy a.hero-call i{color:#111}
+html[data-theme="motion"] .motion-hero-copy a.hero-call:hover{background:#111;color:#fff}
+html[data-theme="motion"] .motion-hero-copy a.hero-call:hover i{color:var(--lime)}
+/* Dunkle Dashboard-Box so breit wie der Hero-Rahmen darüber */
+html[data-theme="motion"] .hero .motion-dashboard{left:0;right:0}
+
+/* ---------- Page Loader (nur erster Besuch pro Sitzung) ---------- */
+.page-loader{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;background:#ededeb;color:#111;clip-path:inset(0 0 0 0)}
+html.loader-on .page-loader{display:flex;animation:pl-failsafe .01s 4.5s forwards}
+html.loader-done .page-loader{display:flex}
+html.loader-on body{overflow:hidden}
+.pl-inner{width:min(420px,78vw)}
+.pl-mark{display:flex;align-items:flex-end;font:700 clamp(4.5rem,16vw,9rem)/.82 'Space Grotesk',sans-serif;letter-spacing:-.07em;overflow:hidden;padding-bottom:.04em}
+.pl-mark span{display:inline-block;transform:translateY(105%);animation:pl-rise 1s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--d) * 90ms + 150ms)}
+.pl-dot{color:#c9f22c;-webkit-text-stroke:2px #111;paint-order:stroke fill}
+.pl-line{position:relative;height:1px;margin:28px 0 14px;background:rgba(17,17,17,.15);overflow:hidden}
+.pl-line i{position:absolute;inset:0;background:#111;transform:scaleX(var(--pl-p,0));transform-origin:left;transition:transform .25s linear}
+.pl-meta{display:flex;justify-content:space-between;font:500 .62rem 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#555;opacity:0;animation:pl-fade .8s .5s forwards}
+.pl-count{font-variant-numeric:tabular-nums;color:#111}
+html.loader-done .page-loader{animation:none;clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1)}
+html.loader-done .pl-inner{transform:translateY(-40px);opacity:0;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .6s ease}
+@keyframes pl-rise{to{transform:translateY(0)}}
+@keyframes pl-fade{to{opacity:1}}
+@keyframes pl-failsafe{to{visibility:hidden}}
