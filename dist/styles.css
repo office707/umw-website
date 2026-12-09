@@ -731,7 +731,7 @@ html.loader-on body{overflow:hidden}
 .pl-inner{width:min(420px,78vw)}
 .pl-mark{display:flex;align-items:flex-end;font:700 clamp(4.5rem,16vw,9rem)/.82 'Space Grotesk',sans-serif;letter-spacing:-.07em;overflow:hidden;padding-bottom:.04em}
 .pl-mark span{display:inline-block;transform:translateY(105%);animation:pl-rise 1s cubic-bezier(.19,1,.22,1) forwards;animation-delay:calc(var(--d) * 90ms + 150ms)}
-.pl-dot{color:#c9f22c;-webkit-text-stroke:2px #111;paint-order:stroke fill}
+.pl-dot{color:#111}
 .pl-line{position:relative;height:1px;margin:28px 0 14px;background:rgba(17,17,17,.15);overflow:hidden}
 .pl-line i{position:absolute;inset:0;background:#111;transform:scaleX(var(--pl-p,0));transform-origin:left;transition:transform .25s linear}
 .pl-meta{display:flex;justify-content:space-between;font:500 .62rem 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#555;opacity:0;animation:pl-fade .8s .5s forwards}
