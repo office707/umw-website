@@ -1,35 +1,7 @@
-const root = document.body.dataset.root || '';
-const DESIGNS = [
-  { id: 'luxury', label: 'Luxury', name: 'Elegant Luxury' },
-  { id: 'neon', label: 'Avantgarde', name: 'Dark Avantgarde' },
-  { id: 'motion', label: 'Motion', name: 'Mono Motion' }
-];
-const storage = {
-  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } }
-};
-const savedTheme = 'motion'; // Design fest auf Mono Motion (Switcher deaktiviert)
-document.documentElement.dataset.theme = savedTheme;
-
-const TYPEFORM = 'mailto:office@uniquemindwaves.com?subject=Projektanfrage';
-const CALENDLY = 'https://calendar.app.google/f6cTmxssDo4pLL3m8';
-const SOCIALS = [
-  ['Instagram', 'https://www.instagram.com/uniquemindwaves/', 'ph-instagram-logo'],
-  ['Behance', 'https://www.behance.net/sandradjordje14', 'ph-behance-logo'],
-  ['LinkedIn', 'https://www.linkedin.com/in/sandra-dordevic-9a8a0717a/', 'ph-linkedin-logo']
-];
+/* Design ist fest auf „Mono Motion“ gesetzt (wird zusätzlich inline im <head> gesetzt). */
+document.documentElement.dataset.theme = 'motion';
 
 const homeHero = document.querySelector('.hero');
-const home = homeHero ? '' : (root || './');
-
-/* ---------- Header & Footer (one source for every page) ---------- */
-const switcherMarkup = () => ''; // Design-Switcher deaktiviert
-
-const headerMount = document.querySelector('[data-site-header]');
-if (headerMount) headerMount.outerHTML = `<header class="site-header${homeHero ? '' : ' inner-header'}"><a class="logo" href="${home || '#top'}" aria-label="Unique Mind Waves – Startseite"><span class="logo-mark">UMW<span class="logo-dot">.</span></span><span class="logo-name">unique mind waves</span></a><nav class="desktop-nav" aria-label="Hauptnavigation"><a href="${root}ueber-uns/">Über uns</a><a href="${root}leistungen/">Leistungen &amp; Preise</a><a href="${root}portfolio/">Portfolio</a></nav>${switcherMarkup('ds-header')}<a class="header-cta magnetic" href="${TYPEFORM}">Projekt starten <i class="ph-duotone ph-arrow-up-right"></i></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><i class="ph-duotone ph-list menu-open-icon"></i><i class="ph-duotone ph-x menu-close-icon"></i></button><nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation"><a href="${home || '#top'}">Startseite</a><a href="${root}ueber-uns/">Über uns</a><a href="${root}leistungen/">Leistungen &amp; Preise</a><a href="${root}portfolio/">Portfolio</a><a href="${TYPEFORM}">Projekt starten</a><a href="${CALENDLY}" target="_blank" rel="noopener">Kostenloses Erstgespräch</a>${switcherMarkup('ds-mobile')}</nav></header>`;
-
-const footerMount = document.querySelector('[data-site-footer]');
-if (footerMount) footerMount.outerHTML = `<footer class="site-footer section-pad"><a class="logo footer-logo" href="${home || '#top'}"><span class="logo-mark">UMW<span class="logo-dot">.</span></span><span class="logo-name">unique mind waves</span></a><div class="footer-links"><a href="${root}ueber-uns/">Über uns</a><a href="${root}leistungen/">Leistungen</a><a href="${root}portfolio/">Portfolio</a><a href="mailto:office@uniquemindwaves.com">Kontakt</a></div><div class="footer-social">${SOCIALS.map(([label, url, icon]) => `<a href="${url}" target="_blank" rel="noreferrer" aria-label="${label}"><i class="ph-duotone ${icon}"></i></a>`).join('')}</div><div class="footer-meta"><span>© 2026 Unique Mind Waves</span><a href="${root}impressum/">Impressum</a><a href="${root}datenschutz/">Datenschutz</a><a href="mailto:office@uniquemindwaves.com">office@uniquemindwaves.com</a><span>Wien, Österreich</span></div></footer>`;
 
 /* ---------- Home: theme-specific additions ---------- */
 if (homeHero) {
