@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      - name: CSS/JS mit Versionsnummer versehen (gegen veralteten Browser-Cache)
+        run: python3 tools/version-assets.py dist
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
