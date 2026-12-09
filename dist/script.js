@@ -138,6 +138,7 @@ if (lensImg && matchMedia('(hover: hover)').matches) {
     try { sessionStorage.setItem('umw-loaded', '1'); } catch { /* private mode */ }
     html.classList.add('loader-done');
     html.classList.remove('loader-on');
+    dispatchEvent(new Event('umw:loaded'));
     setTimeout(() => { loader.remove(); html.classList.remove('loader-done'); }, 1100);
   };
   const tick = now => {
