@@ -455,3 +455,10 @@ html[data-theme="motion"] .wave-lens-ring{display:block;position:absolute;z-inde
 .portfolio-page-grid .portfolio-card:nth-child(4n+1),.portfolio-page-grid .portfolio-card:nth-child(4n+4){grid-column:span 7}
 .portfolio-page-grid .portfolio-card:nth-child(4n+2),.portfolio-page-grid .portfolio-card:nth-child(4n+3){grid-column:span 5}
 .portfolio-page-grid .portfolio-card:last-child:nth-child(odd){grid-column:span 12;min-height:clamp(390px,40vw,620px)}
+
+/* Galerie: 3 Spalten im Hochformat (z. B. Instagram-Posts) */
+.case-shot.s4{grid-column:span 4}
+.case-shot.portrait img{aspect-ratio:4/5;object-fit:cover}
+.case-shot.portrait.contain img{object-fit:contain}
+@media(max-width:850px){.case-shot.s4{grid-column:span 6}}
+@media(max-width:520px){.case-shot.s4{grid-column:span 12}}
