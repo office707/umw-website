@@ -450,3 +450,8 @@ html[data-theme="motion"] .wave-lens-ring{display:block;position:absolute;z-inde
 .case-stat{padding:clamp(1.4rem,2.5vw,2.2rem);border-top:1px solid var(--p-line);background:var(--p-card);border-radius:2px}
 .case-stat strong{display:block;font:600 clamp(2.4rem,5vw,4.4rem)/1 Unbounded,'Space Grotesk',sans-serif;letter-spacing:-.04em;color:var(--p-ink)}
 .case-stat span{display:block;margin-top:14px;font-size:.85rem;line-height:1.45;color:var(--p-muted)}
+
+/* Portfolio-Raster: Paare im Wechsel 7/5 – 5/7, keine Lücken */
+.portfolio-page-grid .portfolio-card:nth-child(4n+1),.portfolio-page-grid .portfolio-card:nth-child(4n+4){grid-column:span 7}
+.portfolio-page-grid .portfolio-card:nth-child(4n+2),.portfolio-page-grid .portfolio-card:nth-child(4n+3){grid-column:span 5}
+.portfolio-page-grid .portfolio-card:last-child:nth-child(odd){grid-column:span 12;min-height:clamp(390px,40vw,620px)}
