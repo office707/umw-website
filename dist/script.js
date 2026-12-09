@@ -12,7 +12,7 @@ const savedTheme = 'motion'; // Design fest auf Mono Motion (Switcher deaktivier
 document.documentElement.dataset.theme = savedTheme;
 
 const TYPEFORM = 'mailto:office@uniquemindwaves.com?subject=Projektanfrage';
-const CALENDLY = 'mailto:office@uniquemindwaves.com?subject=Erstgespr%C3%A4ch';
+const CALENDLY = 'https://calendar.app.google/f6cTmxssDo4pLL3m8';
 const SOCIALS = [
   ['Instagram', 'https://www.instagram.com/uniquemindwaves/', 'ph-instagram-logo'],
   ['Behance', 'https://www.behance.net/sandradjordje14', 'ph-behance-logo'],
