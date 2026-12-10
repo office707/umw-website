@@ -770,14 +770,21 @@ html.lenis{scroll-behavior:auto}
 
 /* ---------- Mobile-Menü ---------- */
 
-/* Burger aus zwei Linien, die sich zum X drehen (keine Icon-Schrift, kein Hintergrund) */
-.menu-button .menu-lines{position:relative;display:block;width:26px;height:10px}
-.menu-button .menu-lines span{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .55s cubic-bezier(.76,0,.24,1),top .55s cubic-bezier(.76,0,.24,1)}
-.menu-button .menu-lines span:first-child{top:0}
-.menu-button .menu-lines span:last-child{top:calc(100% - 1.5px)}
-.menu-button[aria-expanded=true] .menu-lines span{top:calc(50% - .75px)}
-.menu-button[aria-expanded=true] .menu-lines span:first-child{transform:rotate(45deg)}
-.menu-button[aria-expanded=true] .menu-lines span:last-child{transform:rotate(-45deg)}
+/* Burger „Welle“: oben eine Linie, unten eine langsam fließende Welle.
+   Beim Öffnen glättet sich die Welle und beide Linien drehen sich zum X. */
+.menu-button .menu-lines{position:relative;display:block;width:28px;height:12px}
+.menu-button .menu-line,.menu-button .menu-wave::before{position:absolute;left:0;right:0;height:1.5px;background:currentColor}
+.menu-button .menu-line{top:0;transition:top .55s cubic-bezier(.76,0,.24,1),transform .55s cubic-bezier(.76,0,.24,1)}
+.menu-button .menu-wave{position:absolute;left:0;right:0;top:4px;height:8px;overflow:hidden;transition:top .55s cubic-bezier(.76,0,.24,1),transform .55s cubic-bezier(.76,0,.24,1)}
+.menu-button .menu-wave::before{content:"";top:calc(50% - .75px);opacity:0;transition:opacity .2s ease}
+/* Pfad hat eine Periode von 7,5/60 der Breite: 56px breit -> 7px pro Welle, nahtlose Schleife */
+.menu-button .menu-wave svg{display:block;width:56px;height:8px;animation:menu-wave-flow 2.4s linear infinite;transition:opacity .2s ease}
+.menu-button[aria-expanded=true] .menu-line{top:calc(50% - .75px);transform:rotate(45deg)}
+.menu-button[aria-expanded=true] .menu-wave{top:calc(50% - 4px);transform:rotate(-45deg)}
+.menu-button[aria-expanded=true] .menu-wave::before{opacity:1}
+.menu-button[aria-expanded=true] .menu-wave svg{opacity:0}
+@keyframes menu-wave-flow{to{transform:translateX(-14px)}}
+@media(prefers-reduced-motion:reduce){.menu-button .menu-wave svg{animation:none}}
 
 @media(max-width:850px){
   /* Öffnen: Fläche fährt von oben herunter, Einträge folgen gestaffelt */
